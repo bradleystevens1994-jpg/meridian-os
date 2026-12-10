@@ -10,11 +10,17 @@ base-image: ghcr.io/ublue-os/kinoite-main
 image-version: latest # tracks the current stable Fedora release
 
 modules:
-  # Copies files/system/* into the image root (Wi-Fi fix, memory settings, Claude Code repo)
+  # Copies files/system/* into the image root (Wi-Fi fix, memory settings, Claude Code repo,
+  # and the Meridian look: wallpaper, icon theme, Plasma style and Global Theme)
   - type: files
     files:
       - source: system
         destination: /
+
+  # Makes the Meridian look the default for new users (files/scripts/meridian-defaults.sh)
+  - type: script
+    scripts:
+      - meridian-defaults.sh
 
   - type: dnf
     install:
