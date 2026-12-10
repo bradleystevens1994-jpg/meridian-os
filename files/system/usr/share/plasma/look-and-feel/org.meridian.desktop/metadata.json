@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Bradley Stevens"
+            }
+        ],
+        "Description": "Meridian OS: near-black centred taskbar, orange accent, Meridian icons and wallpaper",
+        "Id": "org.meridian.desktop",
+        "License": "LGPL",
+        "Name": "Meridian",
+        "Version": "1.0"
+    }
+}

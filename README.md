@@ -4,6 +4,20 @@ See the [BlueBuild docs](https://blue-build.org/how-to/setup/) for quick setup i
 
 After setup, it is recommended you update this README to describe your custom image.
 
+## The Meridian look
+
+New users on this image get the Meridian desktop by default. Existing users keep their own settings.
+
+- **Global Theme** `org.meridian.desktop` (System Settings › Colours & Themes › Global Theme › Meridian): sets everything below and lays out the taskbar and desktop on first login.
+- **Taskbar**: bottom, 48 px, opaque and not floating, with the start button, search and apps centred like Windows 11. Open apps get a short orange line instead of a shaded box.
+- **Plasma style** `Meridian`: Breeze Dark with a near-black `#0A0A0B` taskbar.
+- **Accent colour**: Meridian orange `#F97316`, with Breeze Dark colours.
+- **Icons** `Meridian`: orange outline folders and weather icons, soft white app icons with orange and amber details, and the sunset-arc start icon (`meridian-start`). Everything else falls back to Breeze Dark.
+- **Wallpaper** `Meridian`: a night-sky planet with an orange meridian line, at 1920×1080 and 2560×1440.
+- **Desktop widgets**: an analogue clock and Brisbane weather on the left.
+
+The Azen Search bar is a KDE Store widget, so it isn't built in. Install it from Get New Widgets and it fits next to the start button.
+
 ## Installation
 
 > [!WARNING]  
