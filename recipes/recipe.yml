@@ -3,43 +3,56 @@
 # image will be published to ghcr.io/<user>/<name>
 name: meridian-os
 # description will be included in the image's metadata
-description: This is my personal OS image.
+description: Meridian OS - a personal KDE Plasma desktop image built on Universal Blue.
 
-# the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/ublue-os/silverblue-main
-image-version: latest # You can pin to a specific version of Fedora as well
+# KDE Plasma base (Universal Blue's Kinoite image)
+base-image: ghcr.io/ublue-os/kinoite-main
+image-version: latest # tracks the current stable Fedora release
 
-# module configuration, executed in order
-# you can include multiple instances of the same module
 modules:
+  # Copies files/system/* into the image root (Wi-Fi fix, memory settings, Claude Code repo)
   - type: files
     files:
       - source: system
-        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
+        destination: /
 
   - type: dnf
-    repos:
-      copr:
-        - atim/starship
     install:
       packages:
-        - micro
-        - starship
+        - claude-code # from Anthropic's signed repo (files/system/etc/yum.repos.d/claude-code.repo)
+        - syncthing
+        - clamav
+        - clamav-update
     remove:
       packages:
-        # example: removing firefox (in favor of the flatpak)
-        # "firefox" is the main package, "firefox-langpacks" is a dependency
+        # Firefox comes back as a Flatpak below
         - firefox
-        - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+        - firefox-langpacks
+
+  - type: systemd
+    system:
+      enabled:
+        - clamav-freshclam.service # keeps virus definitions up to date
 
   - type: default-flatpaks
     configurations:
-      - notify: true # Send notification after install/uninstall is finished (true/false)
+      - notify: true
         scope: system
-        # If no repo information is specified, Flathub will be used by default
-        install: # system flatpaks we want all users to have and not remove
+        install:
           - org.mozilla.firefox
-          - org.gnome.Loupe
-      - scope: user # Also add Flathub user repo, but no user packages
+          - com.google.Chrome
+          - com.microsoft.Edge
+          - com.valvesoftware.Steam
+          - com.discordapp.Discord
+          - com.spotify.Client
+          - tv.plex.PlexDesktop
+          - us.zoom.Zoom
+          - org.localsend.localsend_app
+          - com.borgbase.Vorta
+          - io.missioncenter.MissionCenter
+          - com.usebottles.bottles
+          - io.github.linx_systems.ClamUI
+          - com.github.tchx84.Flatseal
+      - scope: user # also add the Flathub user repo
 
-  - type: signing # this sets up the proper policy & signing files for signed images to work fully
+  - type: signing # sets up the policy and keys for signed images
