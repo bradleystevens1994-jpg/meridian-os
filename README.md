@@ -22,6 +22,7 @@ New users on this image get the Meridian desktop by default. Existing users keep
 
 - **GameMode** is installed. In Steam, set a game's launch options to `gamemoderun %command%` to boost the CPU and GPU while it runs.
 - **Faster boot**: `NetworkManager-wait-online` is disabled, so startup no longer waits for Wi-Fi.
+- **NumLock** is on from startup, on the login screen and the desktop.
 - Checked on the HP Laptop 15-fc0xxx: dual-channel DDR4-3200, `amd-pstate-epp` CPU driver, zram swap and TRIM through LUKS are all already working.
 
 ## Keeping the image current
