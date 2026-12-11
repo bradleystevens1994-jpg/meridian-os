@@ -31,6 +31,7 @@ modules:
         - syncthing
         - clamav
         - clamav-update
+        - gamemode # boosts CPU/GPU while a game runs (Steam launch option: gamemoderun %command%)
     remove:
       packages:
         # Firefox comes back as a Flatpak below
@@ -41,6 +42,8 @@ modules:
     system:
       enabled:
         - clamav-freshclam.service # keeps virus definitions up to date
+      disabled:
+        - NetworkManager-wait-online.service # ~3.5 s off every boot; nothing here needs the network before the desktop
 
   - type: default-flatpaks
     configurations:

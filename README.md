@@ -18,6 +18,12 @@ New users on this image get the Meridian desktop by default. Existing users keep
 - **Lock screen and login screen**: the Meridian wallpaper behind both.
 - **Boot screen**: the Meridian arc and wordmark instead of the Fedora logo on the disk-password screen, on a Meridian-dark background.
 
+## Performance
+
+- **GameMode** is installed. In Steam, set a game's launch options to `gamemoderun %command%` to boost the CPU and GPU while it runs.
+- **Faster boot**: `NetworkManager-wait-online` is disabled, so startup no longer waits for Wi-Fi.
+- Checked on the HP Laptop 15-fc0xxx: dual-channel DDR4-3200, `amd-pstate-epp` CPU driver, zram swap and TRIM through LUKS are all already working.
+
 ## Keeping the image current
 
 The image rebuilds daily (`build.yml`) with the latest Fedora and Universal Blue updates. GitHub pauses scheduled workflows in public repos after 60 days without activity, so `keepalive.yml` makes a small commit on the 1st of each month to keep the daily build running.
