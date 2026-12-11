@@ -15,6 +15,7 @@ New users on this image get the Meridian desktop by default. Existing users keep
 - **Icons** `Meridian`: orange outline folders and weather icons, soft white app icons with orange and amber details, and the sunset-arc start icon (`meridian-start`). Everything else falls back to Breeze Dark.
 - **Wallpaper** `Meridian`: a night-sky planet with an orange meridian line, at 1920×1080 and 2560×1440.
 - **Desktop widgets**: an analogue clock and Brisbane weather on the left.
+- **Lock screen and login screen**: the Meridian wallpaper behind both.
 
 The Azen Search bar is a KDE Store widget, so it isn't built in. Install it from Get New Widgets and it fits next to the start button.
 
