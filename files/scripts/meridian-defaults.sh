@@ -16,5 +16,22 @@ write "$KDEGLOBALS" Icons Theme Meridian
 write "$KDEGLOBALS" KDE LookAndFeelPackage org.meridian.desktop
 write "$PLASMARC" Theme name Meridian
 
+# Lock screen (Meta+L): Meridian wallpaper by default
+kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper \
+    --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/Meridian/"
+
 echo "Meridian look defaults written:"
-cat "$KDEGLOBALS" "$PLASMARC"
+cat "$KDEGLOBALS" "$PLASMARC" /etc/xdg/kscreenlockerrc
+
+# Login screen (Plasma Login Manager, Fedora's login screen since SDDM was replaced).
+# Files in /usr/lib/plasmalogin/plasmalogin.conf.d are read after Fedora's defaults, so zz- wins;
+# a change made later in System Settings (/etc/plasmalogin.conf) still overrides it.
+PLM_DIR=/usr/lib/plasmalogin/plasmalogin.conf.d
+mkdir -p "$PLM_DIR"
+kwriteconfig6 --file "$PLM_DIR/zz-meridian.conf" --group Greeter --key WallpaperPluginId org.kde.image
+for key in Image PreviewImage; do  # Fedora's defaults.conf sets both to its own wallpaper
+    kwriteconfig6 --file "$PLM_DIR/zz-meridian.conf" --group Greeter --group Wallpaper \
+        --group org.kde.image --group General --key "$key" "file:///usr/share/wallpapers/Meridian/"
+done
+echo "Login screen settings now in place:"
+grep -rHs "" /etc/plasmalogin.conf /etc/plasmalogin.conf.d /usr/lib/plasmalogin || true
