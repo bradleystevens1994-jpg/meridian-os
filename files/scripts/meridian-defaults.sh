@@ -23,14 +23,13 @@ kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper 
 echo "Meridian look defaults written:"
 cat "$KDEGLOBALS" "$PLASMARC" /etc/xdg/kscreenlockerrc
 
-# Login screen (SDDM): Meridian wallpaper behind whichever Breeze login theme is active.
-# theme.conf.user overrides the theme's own background without editing the theme.
-LOGIN_BG=/usr/share/wallpapers/Meridian/contents/images/1920x1080.png
-for theme in /usr/share/sddm/themes/01-breeze-fedora /usr/share/sddm/themes/breeze; do
-    if [ -d "$theme" ]; then
-        printf '[General]\ntype=image\nbackground=%s\n' "$LOGIN_BG" > "$theme/theme.conf.user"
-        echo "Login background set for $theme"
-    fi
-done
-echo "Active login theme setting(s):"
-grep -rhs "^Current" /etc/sddm.conf /etc/sddm.conf.d /usr/lib/sddm/sddm.conf.d || echo "(none set, SDDM default)"
+# Login screen (Plasma Login Manager, Fedora's login screen since SDDM was replaced).
+# Files in /usr/lib/plasmalogin/plasmalogin.conf.d are read after Fedora's defaults, so zz- wins;
+# a change made later in System Settings (/etc/plasmalogin.conf) still overrides it.
+PLM_DIR=/usr/lib/plasmalogin/plasmalogin.conf.d
+mkdir -p "$PLM_DIR"
+kwriteconfig6 --file "$PLM_DIR/zz-meridian.conf" --group Greeter --key WallpaperPluginId org.kde.image
+kwriteconfig6 --file "$PLM_DIR/zz-meridian.conf" --group Greeter --group Wallpaper \
+    --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/Meridian/"
+echo "Login screen settings now in place:"
+grep -rHs "" /etc/plasmalogin.conf /etc/plasmalogin.conf.d /usr/lib/plasmalogin || true
