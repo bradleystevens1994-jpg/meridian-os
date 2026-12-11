@@ -16,12 +16,16 @@ write "$KDEGLOBALS" Icons Theme Meridian
 write "$KDEGLOBALS" KDE LookAndFeelPackage org.meridian.desktop
 write "$PLASMARC" Theme name Meridian
 
+# NumLock on at startup, for both the login screen and the desktop (KWin reads this;
+# 0 = on, 1 = off, 2 = leave as is)
+write /etc/xdg/kcminputrc Keyboard NumLock 0
+
 # Lock screen (Meta+L): Meridian wallpaper by default
 kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper \
     --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/Meridian/"
 
 echo "Meridian look defaults written:"
-cat "$KDEGLOBALS" "$PLASMARC" /etc/xdg/kscreenlockerrc
+cat "$KDEGLOBALS" "$PLASMARC" /etc/xdg/kscreenlockerrc /etc/xdg/kcminputrc
 
 # Login screen (Plasma Login Manager, Fedora's login screen since SDDM was replaced).
 # Files in /usr/lib/plasmalogin/plasmalogin.conf.d are read after Fedora's defaults, so zz- wins;
