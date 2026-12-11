@@ -16,6 +16,11 @@ New users on this image get the Meridian desktop by default. Existing users keep
 - **Wallpaper** `Meridian`: a night-sky planet with an orange meridian line, at 1920×1080 and 2560×1440.
 - **Desktop widgets**: an analogue clock and Brisbane weather on the left.
 - **Lock screen and login screen**: the Meridian wallpaper behind both.
+- **Boot screen**: the Meridian arc and wordmark instead of the Fedora logo on the disk-password screen, on a Meridian-dark background.
+
+## Keeping the image current
+
+The image rebuilds daily (`build.yml`) with the latest Fedora and Universal Blue updates. GitHub pauses scheduled workflows in public repos after 60 days without activity, so `keepalive.yml` makes a small commit on the 1st of each month to keep the daily build running.
 
 The Azen Search bar is a KDE Store widget, so it isn't built in. Install it from Get New Widgets and it fits next to the start button.
 

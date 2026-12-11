@@ -18,9 +18,11 @@ modules:
         destination: /
 
   # Makes the Meridian look the default for new users (files/scripts/meridian-defaults.sh)
+  # and swaps the Fedora boot logo for the Meridian one (files/scripts/meridian-boot-theme.sh)
   - type: script
     scripts:
       - meridian-defaults.sh
+      - meridian-boot-theme.sh
 
   - type: dnf
     install:
@@ -60,5 +62,13 @@ modules:
           - io.github.linx_systems.ClamUI
           - com.github.tchx84.Flatseal
       - scope: user # also add the Flathub user repo
+
+  # Rebuilds the early-boot image so the Meridian boot screen shows at the disk-password prompt
+  - type: initramfs
+
+  # Stops the build if the rebuilt early-boot image can't unlock the encrypted disk
+  - type: script
+    scripts:
+      - meridian-check-initramfs.sh
 
   - type: signing # sets up the policy and keys for signed images
