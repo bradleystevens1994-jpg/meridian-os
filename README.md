@@ -16,6 +16,7 @@ New users on this image get the Meridian desktop by default. Existing users keep
 - **Wallpaper** `Meridian`: a night-sky planet with an orange meridian line, at 1920×1080 and 2560×1440.
 - **Desktop widgets**: an analogue clock and Brisbane weather on the left.
 - **Lock screen and login screen**: the Meridian wallpaper behind both.
+- **Welcome animation**: while the desktop loads after sign-in, the Meridian arc draws itself, the sun lights up at its peak and "Welcome to Meridian" fades in (System Settings › Colours & Themes › Splash Screen › Meridian).
 - **Boot screen**: the Meridian arc and wordmark instead of the Fedora logo on the disk-password screen, on a Meridian-dark background.
 
 ## Performance
