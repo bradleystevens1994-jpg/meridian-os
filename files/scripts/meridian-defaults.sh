@@ -20,12 +20,16 @@ write "$PLASMARC" Theme name Meridian
 # 0 = on, 1 = off, 2 = leave as is)
 write /etc/xdg/kcminputrc Keyboard NumLock 0
 
+# Welcome animation while Plasma loads after sign-in (splash/Splash.qml in the Meridian Global Theme)
+write /etc/xdg/ksplashrc KSplash Engine KSplashQML
+write /etc/xdg/ksplashrc KSplash Theme org.meridian.desktop
+
 # Lock screen (Meta+L): Meridian wallpaper by default
 kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper \
     --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/Meridian/"
 
 echo "Meridian look defaults written:"
-cat "$KDEGLOBALS" "$PLASMARC" /etc/xdg/kscreenlockerrc /etc/xdg/kcminputrc
+cat "$KDEGLOBALS" "$PLASMARC" /etc/xdg/kscreenlockerrc /etc/xdg/kcminputrc /etc/xdg/ksplashrc
 
 # Login screen (Plasma Login Manager, Fedora's login screen since SDDM was replaced).
 # Files in /usr/lib/plasmalogin/plasmalogin.conf.d are read after Fedora's defaults, so zz- wins;
