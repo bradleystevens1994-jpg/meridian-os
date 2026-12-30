@@ -60,6 +60,7 @@ modules:
           - us.zoom.Zoom
           - org.localsend.localsend_app
           - com.borgbase.Vorta
+          - com.protonvpn.www # Proton VPN (free plan works; Norton's VPN has no Linux app)
           - io.missioncenter.MissionCenter
           - com.usebottles.bottles
           - io.github.linx_systems.ClamUI
