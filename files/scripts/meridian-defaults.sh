@@ -11,7 +11,9 @@ PLASMARC=/etc/xdg/plasmarc
 write() { kwriteconfig6 --file "$1" --group "$2" --key "$3" "$4"; }
 
 write "$KDEGLOBALS" General AccentColor "249,115,22"
-write "$KDEGLOBALS" General ColorScheme BreezeDark
+write "$KDEGLOBALS" General ColorScheme MeridianDusk
+# Meridian 2.0 Dusk Glass: frosted windows through Kvantum (theme built by meridian-dusk-theme.sh)
+write "$KDEGLOBALS" KDE widgetStyle kvantum
 write "$KDEGLOBALS" Icons Theme Meridian
 write "$KDEGLOBALS" KDE LookAndFeelPackage org.meridian.desktop
 write "$PLASMARC" Theme name Meridian
@@ -52,7 +54,7 @@ KNT
 
 # Lock screen (Meta+L): Meridian wallpaper by default
 kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper \
-    --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/Meridian/"
+    --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/MeridianBlur/"
 
 echo "Meridian look defaults written:"
 cat "$KDEGLOBALS" "$PLASMARC" /etc/xdg/kscreenlockerrc /etc/xdg/kcminputrc /etc/xdg/ksplashrc /etc/xdg/kwinrc /etc/xdg/knighttimerc /etc/xdg/powerdevilrc
@@ -65,7 +67,7 @@ mkdir -p "$PLM_DIR"
 kwriteconfig6 --file "$PLM_DIR/zz-meridian.conf" --group Greeter --key WallpaperPluginId org.kde.image
 for key in Image PreviewImage; do  # Fedora's defaults.conf sets both to its own wallpaper
     kwriteconfig6 --file "$PLM_DIR/zz-meridian.conf" --group Greeter --group Wallpaper \
-        --group org.kde.image --group General --key "$key" "file:///usr/share/wallpapers/Meridian/"
+        --group org.kde.image --group General --key "$key" "file:///usr/share/wallpapers/MeridianBlur/"
 done
 echo "Login screen settings now in place:"
 grep -rHs "" /etc/plasmalogin.conf /etc/plasmalogin.conf.d /usr/lib/plasmalogin || true
