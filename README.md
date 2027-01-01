@@ -19,6 +19,11 @@ New users on this image get the Meridian desktop by default. Existing users keep
 - **Welcome animation**: while the desktop loads after sign-in, the Meridian arc draws itself, the sun lights up at its peak and "Welcome to Meridian" fades in (System Settings › Colours & Themes › Splash Screen › Meridian).
 - **Boot screen**: the Meridian arc and wordmark instead of the Fedora logo on the disk-password screen, on a Meridian-dark background.
 
+## Sound
+
+- **PipeWire quality** (`/etc/pipewire/*.conf.d/60-meridian-audio-quality.conf`): the hardware can switch between 44.1, 48, 88.2 and 96 kHz, so music plays at its own rate instead of being converted, and any conversion that is needed uses resampler quality 10.
+- **Easy Effects** (installed per user from Flathub) with two presets, set up in each user's home on first sign-in by `/usr/libexec/meridian-audio-setup`: **Meridian Laptop Speakers** (bass enhancer, 100 Hz high-pass, a small lift at 250 Hz and 3 kHz, autogain to -16 LUFS, limiter at -1 dB) switches on only for the built-in speakers; headphones, Bluetooth and HDMI get **Meridian Flat**. Easy Effects starts hidden at login. Nothing a user already has is overwritten.
+
 ## Performance
 
 - **GameMode** is installed. In Steam, set a game's launch options to `gamemoderun %command%` to boost the CPU and GPU while it runs.

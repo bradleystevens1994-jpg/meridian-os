@@ -1,0 +1,32 @@
+#!/usr/bin/bash
+# Meridian audio, run at sign-in from /etc/xdg/autostart/meridian-easyeffects.desktop.
+# The first time, it gives this user the Meridian Easy Effects presets: "Meridian Laptop
+# Speakers" switches on automatically for the built-in speakers, and every other output
+# (headphones, Bluetooth, HDMI) gets "Meridian Flat". Then it starts Easy Effects hidden.
+# It never overwrites anything the user already has, and a user's own
+# ~/.config/autostart/meridian-easyeffects.desktop replaces this entry altogether.
+set -u
+APP=com.github.wwmm.easyeffects
+SRC=/usr/share/meridian/audio/easyeffects
+EE="$HOME/.var/app/$APP"
+DONE="$HOME/.config/meridian/audio-setup-done"
+
+# Easy Effects is installed per user at first sign-in, so allow it up to 10 minutes to arrive.
+for _ in $(seq 60); do
+    flatpak info "$APP" >/dev/null 2>&1 && break
+    sleep 10
+done
+flatpak info "$APP" >/dev/null 2>&1 || exit 0
+
+if [ ! -e "$DONE" ]; then
+    mkdir -p "$EE/data/easyeffects/output" "$EE/data/easyeffects/autoload/output" "$EE/config/easyeffects/db"
+    cp --update=none "$SRC"/output/*.json "$EE/data/easyeffects/output/"
+    cp --update=none "$SRC"/autoload/output/*.json "$EE/data/easyeffects/autoload/output/"
+    RC="$EE/config/easyeffects/db/easyeffectsrc"
+    if ! grep -qs '^outputAutoloadingFallbackPreset=' "$RC"; then
+        printf '\n[Window]\noutputAutoloadingFallbackPreset=Meridian Flat\noutputAutoloadingUsesFallback=true\n' >> "$RC"
+    fi
+    mkdir -p "${DONE%/*}" && touch "$DONE"
+fi
+
+exec flatpak run "$APP" --service-mode --hide-window

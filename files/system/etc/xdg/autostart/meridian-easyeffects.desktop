@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Easy Effects (background)
+Comment=Meridian: sets up the laptop speaker tuning on first sign-in, then starts Easy Effects hidden
+Exec=/usr/libexec/meridian-audio-setup
+Icon=com.github.wwmm.easyeffects
+X-KDE-autostart-phase=2
+X-GNOME-Autostart-enabled=true
+NoDisplay=true
