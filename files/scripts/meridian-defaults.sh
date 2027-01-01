@@ -27,12 +27,29 @@ write /etc/xdg/ksplashrc KSplash Theme org.meridian.desktop
 # Sound: the per-user Easy Effects setup must be executable
 chmod 755 /usr/libexec/meridian-audio-setup
 
+# Quicker animations: 0.75 x KDE's default durations
+write "$KDEGLOBALS" KDE AnimationDurationFactor 0.75
+
+# Night Light: warm the screen to 4500 K from sunset to sunrise, on Brisbane's times.
+# KWin turns it on; the schedule lives in knighttimerc (Plasma 6.5+, KNightTime).
+write /etc/xdg/kwinrc NightColor Active true
+write /etc/xdg/kwinrc NightColor NightTemperature 4500
+cat > /etc/xdg/knighttimerc <<'KNT'
+[General]
+Source=Location
+
+[Location]
+Automatic=false
+Latitude=-27.47
+Longitude=153.03
+KNT
+
 # Lock screen (Meta+L): Meridian wallpaper by default
 kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper \
     --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/Meridian/"
 
 echo "Meridian look defaults written:"
-cat "$KDEGLOBALS" "$PLASMARC" /etc/xdg/kscreenlockerrc /etc/xdg/kcminputrc /etc/xdg/ksplashrc
+cat "$KDEGLOBALS" "$PLASMARC" /etc/xdg/kscreenlockerrc /etc/xdg/kcminputrc /etc/xdg/ksplashrc /etc/xdg/kwinrc /etc/xdg/knighttimerc
 
 # Login screen (Plasma Login Manager, Fedora's login screen since SDDM was replaced).
 # Files in /usr/lib/plasmalogin/plasmalogin.conf.d are read after Fedora's defaults, so zz- wins;
