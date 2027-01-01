@@ -4,18 +4,19 @@ See the [BlueBuild docs](https://blue-build.org/how-to/setup/) for quick setup i
 
 After setup, it is recommended you update this README to describe your custom image.
 
-## The Meridian look
+## The Meridian look (2.0 "Dusk Glass")
 
-New users on this image get the Meridian desktop by default. Existing users keep their own settings.
+New users on this image get the Meridian desktop by default. Existing users keep their own settings; to switch an existing desktop over, run `plasma-apply-lookandfeel -a org.meridian.desktop --resetLayout` (this rebuilds the taskbar and desktop widgets from the theme's layout).
 
 - **Global Theme** `org.meridian.desktop` (System Settings › Colours & Themes › Global Theme › Meridian): sets everything below and lays out the taskbar and desktop on first login.
-- **Taskbar**: bottom, 48 px, opaque and not floating, with the start button, search and apps centred like Windows 11. Open apps get a short orange line instead of a shaded box.
-- **Plasma style** `Meridian`: Breeze Dark with a near-black `#0A0A0B` taskbar.
-- **Accent colour**: Meridian orange `#F97316`, with Breeze Dark colours.
+- **Taskbar**: two floating glass pills at the bottom: the start button and apps in the centre, and the tray, clock and Show Desktop on the right. Open apps get a short orange line instead of a shaded box.
+- **Plasma style** `Meridian`: Breeze-based, with see-through, blurred Dusk (`#16141C`) panels, menus and widget cards.
+- **Colours**: the `Meridian Dusk` colour scheme (Breeze Dark recoloured to Dusk violet-greys) with Meridian orange `#F97316` as the accent.
+- **Frosted windows**: the `MeridianDusk` Kvantum theme (derived at build time from KvArcDark) makes KDE app windows and menus slightly see-through and blurred. Photo, document and video apps stay solid; title bars stay solid. Switch back any time in System Settings › Colours & Themes › Application Style › Breeze.
 - **Icons** `Meridian`: orange outline folders and weather icons, soft white app icons with orange and amber details, and the sunset-arc start icon (`meridian-start`). Everything else falls back to Breeze Dark.
-- **Wallpaper** `Meridian`: a night-sky planet with an orange meridian line, at 1920×1080 and 2560×1440.
-- **Desktop widgets**: an analogue clock and Brisbane weather on the left.
-- **Lock screen and login screen**: the Meridian wallpaper behind both.
+- **Wallpaper** `Meridian`: Dusk, a sunset glow under a starry sky with the sun blazing at the top of the meridian arc, at 1920×1080 and 2560×1440.
+- **Desktop widgets**: an analogue clock and Brisbane weather on the left, on glass cards.
+- **Lock screen and login screen**: a blurred, darkened copy of the wallpaper (`MeridianBlur`) behind both.
 - **Animations**: 25% quicker than KDE's defaults.
 - **Night Light**: the screen warms to 4500 K from sunset to sunrise, on Brisbane's times (change the location in System Settings › Night Light).
 - **Welcome animation**: while the desktop loads after sign-in, the Meridian arc draws itself, the sun lights up at its peak and "Welcome to Meridian" fades in (System Settings › Colours & Themes › Splash Screen › Meridian).

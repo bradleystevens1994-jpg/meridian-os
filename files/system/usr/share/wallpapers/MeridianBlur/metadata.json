@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Bradley Stevens"
+            }
+        ],
+        "Id": "MeridianBlur",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Meridian (blurred, for the lock and login screens)"
+    }
+}
