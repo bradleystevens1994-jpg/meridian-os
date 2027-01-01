@@ -25,12 +25,16 @@ New users on this image get the Meridian desktop by default. Existing users keep
 
 - **PipeWire quality** (`/etc/pipewire/*.conf.d/60-meridian-audio-quality.conf`): the hardware can switch between 44.1, 48, 88.2 and 96 kHz, so music plays at its own rate instead of being converted, and any conversion that is needed uses resampler quality 10.
 - **Easy Effects** (installed per user from Flathub) with two presets, set up in each user's home on first sign-in by `/usr/libexec/meridian-audio-setup`: **Meridian Laptop Speakers** (bass enhancer, 100 Hz high-pass, a small lift at 250 Hz and 3 kHz, autogain to -16 LUFS, limiter at -1 dB) switches on only for the built-in speakers; headphones, Bluetooth and HDMI get **Meridian Flat**. Easy Effects starts hidden at login. Nothing a user already has is overwritten.
+- **Bluetooth reconnect**: at sign-in, `/usr/libexec/meridian-bt-reconnect` reconnects paired headphones or speakers that are switched on (it never turns Bluetooth on itself).
 
 ## Performance
 
 - **GameMode** is installed. In Steam, set a game's launch options to `gamemoderun %command%` to boost the CPU and GPU while it runs.
 - **Faster boot**: `NetworkManager-wait-online` is disabled, so startup no longer waits for Wi-Fi.
 - **NumLock** is on from startup, on the login screen and the desktop.
+- **Power profiles** switch by themselves: Performance on the charger, Balanced on battery, Power Saver when the battery is low.
+- **Monthly tidy-up**: `meridian-flatpak-tidy.timer` (system and per user) removes Flatpak runtimes and extensions that no app uses.
+- **Wi-Fi**: `/usr/lib/modprobe.d/meridian-rtw89.conf` turns off the Realtek card's power-saving modes.
 - Checked on the HP Laptop 15-fc0xxx: dual-channel DDR4-3200, `amd-pstate-epp` CPU driver, zram swap and TRIM through LUKS are all already working.
 
 ## Keeping the image current

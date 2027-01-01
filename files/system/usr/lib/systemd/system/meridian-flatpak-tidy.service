@@ -1,0 +1,8 @@
+[Unit]
+Description=Meridian: remove system Flatpak runtimes and extensions that no app uses
+Documentation=https://github.com/bradleystevens1994-jpg/meridian-os
+ConditionPathExists=/usr/bin/flatpak
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flatpak uninstall --system --unused --noninteractive

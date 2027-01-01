@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Bluetooth audio reconnect
+Comment=Meridian: reconnects paired Bluetooth headphones or speakers that are switched on
+Exec=/usr/libexec/meridian-bt-reconnect
+Icon=preferences-system-bluetooth
+X-KDE-autostart-phase=2
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

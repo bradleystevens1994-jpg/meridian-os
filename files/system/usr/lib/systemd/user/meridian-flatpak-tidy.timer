@@ -1,0 +1,10 @@
+[Unit]
+Description=Meridian: monthly tidy-up of this user's unused Flatpak runtimes
+
+[Timer]
+OnCalendar=monthly
+Persistent=true
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target

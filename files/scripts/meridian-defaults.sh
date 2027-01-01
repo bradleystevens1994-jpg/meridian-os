@@ -26,6 +26,12 @@ write /etc/xdg/ksplashrc KSplash Theme org.meridian.desktop
 
 # Sound: the per-user Easy Effects setup must be executable
 chmod 755 /usr/libexec/meridian-audio-setup
+chmod 755 /usr/libexec/meridian-bt-reconnect
+
+# Power: Performance on the charger, Balanced on battery, Power Saver when the battery is low
+for p in AC:performance Battery:balanced LowBattery:power-saver; do
+    kwriteconfig6 --file /etc/xdg/powerdevilrc --group "${p%%:*}" --group Performance --key PowerProfile "${p#*:}"
+done
 
 # Quicker animations: 0.75 x KDE's default durations
 write "$KDEGLOBALS" KDE AnimationDurationFactor 0.75
@@ -49,7 +55,7 @@ kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper 
     --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/Meridian/"
 
 echo "Meridian look defaults written:"
-cat "$KDEGLOBALS" "$PLASMARC" /etc/xdg/kscreenlockerrc /etc/xdg/kcminputrc /etc/xdg/ksplashrc /etc/xdg/kwinrc /etc/xdg/knighttimerc
+cat "$KDEGLOBALS" "$PLASMARC" /etc/xdg/kscreenlockerrc /etc/xdg/kcminputrc /etc/xdg/ksplashrc /etc/xdg/kwinrc /etc/xdg/knighttimerc /etc/xdg/powerdevilrc
 
 # Login screen (Plasma Login Manager, Fedora's login screen since SDDM was replaced).
 # Files in /usr/lib/plasmalogin/plasmalogin.conf.d are read after Fedora's defaults, so zz- wins;
