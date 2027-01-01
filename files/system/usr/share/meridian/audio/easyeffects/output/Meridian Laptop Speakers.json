@@ -1,0 +1,81 @@
+{
+    "output": {
+        "blocklist": [],
+        "plugins_order": [
+            "bass_enhancer#0",
+            "filter#0",
+            "equalizer#0",
+            "autogain#0",
+            "limiter#0"
+        ],
+        "bass_enhancer#0": {
+            "bypass": false,
+            "input-gain": 0.0,
+            "output-gain": 0.0,
+            "amount": 4.0,
+            "harmonics": 8.5,
+            "scope": 120.0,
+            "floor": 20.0,
+            "floor-active": false,
+            "blend": 0.0,
+            "listen": false
+        },
+        "filter#0": {
+            "bypass": false,
+            "input-gain": 0.0,
+            "output-gain": 0.0,
+            "type": "High-pass",
+            "mode": "RLC (BT)",
+            "equal-mode": "IIR",
+            "slope": "x1",
+            "frequency": 100.0,
+            "quality": 0.0,
+            "gain": 0.0,
+            "width": 4.0,
+            "balance": 0.0
+        },
+        "equalizer#0": {
+            "bypass": false,
+            "input-gain": -1.5,
+            "output-gain": 0.0,
+            "mode": "IIR",
+            "num-bands": 2,
+            "split-channels": false,
+            "balance": 0.0,
+            "pitch-left": 0.0,
+            "pitch-right": 0.0,
+            "left": {
+                "band0": { "type": "Bell", "mode": "RLC (BT)", "slope": "x1", "solo": false, "mute": false, "frequency": 250.0, "gain": 1.5, "q": 1.0, "width": 4.0 },
+                "band1": { "type": "Bell", "mode": "RLC (BT)", "slope": "x1", "solo": false, "mute": false, "frequency": 3000.0, "gain": 2.0, "q": 1.0, "width": 4.0 }
+            },
+            "right": {
+                "band0": { "type": "Bell", "mode": "RLC (BT)", "slope": "x1", "solo": false, "mute": false, "frequency": 250.0, "gain": 1.5, "q": 1.0, "width": 4.0 },
+                "band1": { "type": "Bell", "mode": "RLC (BT)", "slope": "x1", "solo": false, "mute": false, "frequency": 3000.0, "gain": 2.0, "q": 1.0, "width": 4.0 }
+            }
+        },
+        "autogain#0": {
+            "bypass": false,
+            "input-gain": 0.0,
+            "output-gain": 0.0,
+            "target": -16.0,
+            "silence-threshold": -70.0,
+            "maximum-history": 15,
+            "reference": "Geometric Mean (MSI)"
+        },
+        "limiter#0": {
+            "bypass": false,
+            "input-gain": 0.0,
+            "output-gain": 0.0,
+            "mode": "Herm Thin",
+            "oversampling": "None",
+            "dithering": "None",
+            "lookahead": 5.0,
+            "attack": 5.0,
+            "release": 50.0,
+            "threshold": -1.0,
+            "gain-boost": false,
+            "stereo-link": 100.0,
+            "alr": false
+        }
+    }
+}

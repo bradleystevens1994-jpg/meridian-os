@@ -65,7 +65,9 @@ modules:
           - com.usebottles.bottles
           - io.github.linx_systems.ClamUI
           - com.github.tchx84.Flatseal
-      - scope: user # also add the Flathub user repo
+      - scope: user # also adds the Flathub user repo
+        install:
+          - com.github.wwmm.easyeffects # speaker tuning; presets set up by /usr/libexec/meridian-audio-setup
 
   # Rebuilds the early-boot image so the Meridian boot screen shows at the disk-password prompt
   - type: initramfs

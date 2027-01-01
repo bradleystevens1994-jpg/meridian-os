@@ -24,6 +24,9 @@ write /etc/xdg/kcminputrc Keyboard NumLock 0
 write /etc/xdg/ksplashrc KSplash Engine KSplashQML
 write /etc/xdg/ksplashrc KSplash Theme org.meridian.desktop
 
+# Sound: the per-user Easy Effects setup must be executable
+chmod 755 /usr/libexec/meridian-audio-setup
+
 # Lock screen (Meta+L): Meridian wallpaper by default
 kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper \
     --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/Meridian/"
