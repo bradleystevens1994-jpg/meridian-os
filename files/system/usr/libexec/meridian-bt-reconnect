@@ -1,0 +1,24 @@
+#!/usr/bin/bash
+# Meridian, run at sign-in from /etc/xdg/autostart/meridian-bt-reconnect.desktop.
+# Reconnects paired, trusted Bluetooth headphones or speakers that are switched on,
+# trying a few times over the first minute. Does nothing if Bluetooth is off or the
+# device is off or in its case, and never turns Bluetooth on by itself.
+set -u
+command -v bluetoothctl >/dev/null || exit 0
+sleep 5
+
+for _ in 1 2 3 4; do
+    bluetoothctl show 2>/dev/null | grep -q "Powered: yes" || exit 0
+    waiting=0
+    while read -r _ mac _; do
+        info=$(bluetoothctl info "$mac" 2>/dev/null) || continue
+        grep -q "Trusted: yes" <<<"$info" || continue
+        grep -q "Connected: yes" <<<"$info" && continue
+        grep -q -E "UUID: (Audio Sink|Headset|Handsfree|Published Audio Capabilities)" <<<"$info" || continue
+        waiting=1
+        timeout 15 bluetoothctl connect "$mac" >/dev/null 2>&1 || true
+    done < <(bluetoothctl devices Paired 2>/dev/null)
+    [ "$waiting" = 0 ] && exit 0
+    sleep 15
+done
+exit 0

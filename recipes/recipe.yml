@@ -42,8 +42,12 @@ modules:
     system:
       enabled:
         - clamav-freshclam.service # keeps virus definitions up to date
+        - meridian-flatpak-tidy.timer # monthly: removes Flatpak runtimes no app uses
       disabled:
         - NetworkManager-wait-online.service # ~3.5 s off every boot; nothing here needs the network before the desktop
+    user:
+      enabled:
+        - meridian-flatpak-tidy.timer # the same tidy-up for each user's own Flatpaks
 
   - type: default-flatpaks
     configurations:
