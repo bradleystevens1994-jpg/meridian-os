@@ -10,7 +10,7 @@ New users on this image get the Meridian desktop by default. Existing users keep
 
 - **Global Theme** `org.meridian.desktop` (System Settings › Colours & Themes › Global Theme › Meridian): sets everything below and lays out the taskbar and desktop on first login.
 - **Taskbar**: two floating glass pills at the bottom: the start button and apps in the centre, and the tray, clock and Show Desktop on the right. Open apps get a short orange line instead of a shaded box.
-- **Plasma style** `Meridian`: Breeze-based, with see-through, blurred Dusk (`#16141C`) panels, menus and widget cards.
+- **Plasma style** `Meridian`: Breeze-based, with see-through, blurred Dusk (`#16141C`, 35 %) panels, menus and widget cards.
 - **Colours**: the `Meridian Dusk` colour scheme (Breeze Dark recoloured to Dusk violet-greys) with Meridian orange `#F97316` as the accent.
 - **Frosted windows**: the `MeridianDusk` Kvantum theme (derived at build time from KvArcDark) makes KDE app windows and menus slightly see-through and blurred. Photo, document and video apps stay solid; title bars stay solid. Switch back any time in System Settings › Colours & Themes › Application Style › Breeze.
 - **Icons** `Meridian`: orange outline folders and weather icons, soft white app icons with orange and amber details, and the sunset-arc start icon (`meridian-start`). Everything else falls back to Breeze Dark.
