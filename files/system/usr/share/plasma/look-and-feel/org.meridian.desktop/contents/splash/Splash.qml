@@ -1,6 +1,6 @@
 /*
     Meridian welcome splash, shown while Plasma loads after sign-in.
-    The two halves of the Meridian arc draw upwards in the Lagoon colours,
+    The two halves of the Meridian arc draw upwards in the sunset colours,
     the sun lights up where they meet, then "Welcome to Meridian" fades in.
     ksplashqml closes this as soon as the desktop is ready, so the whole
     sequence finishes in about 1.5 seconds.
@@ -10,7 +10,7 @@ import org.kde.kirigami as Kirigami
 
 Rectangle {
     id: root
-    color: "#060A10"
+    color: "#0A0A0B"
 
     // Set by ksplashqml as Plasma starts; the animation keeps its own clock.
     property int stage
@@ -47,9 +47,9 @@ Rectangle {
                     var ctx = getContext("2d");
                     ctx.reset();
                     var g = ctx.createRadialGradient(r, r, 0, r, r, r);
-                    g.addColorStop(0, "rgba(94, 234, 212, 0.85)");
-                    g.addColorStop(0.45, "rgba(45, 212, 191, 0.25)");
-                    g.addColorStop(1, "rgba(45, 212, 191, 0)");
+                    g.addColorStop(0, "rgba(251, 191, 36, 0.85)");
+                    g.addColorStop(0.45, "rgba(249, 115, 22, 0.25)");
+                    g.addColorStop(1, "rgba(249, 115, 22, 0)");
                     ctx.fillStyle = g;
                     ctx.fillRect(0, 0, width, height);
                 }
@@ -81,9 +81,9 @@ Rectangle {
                     if (progress <= 0)
                         return;
                     var g = ctx.createLinearGradient(0, root.m(66), 0, root.m(196));
-                    g.addColorStop(0, "#CCFBF1");
-                    g.addColorStop(0.5, "#2DD4BF");
-                    g.addColorStop(1, "#0EA5E9");
+                    g.addColorStop(0, "#FBBF24");
+                    g.addColorStop(0.5, "#F97316");
+                    g.addColorStop(1, "#E11D48");
                     ctx.strokeStyle = g;
                     ctx.lineWidth = 10 * root.unit;
                     ctx.lineCap = "round";
@@ -100,7 +100,7 @@ Rectangle {
                 radius: r
                 x: root.m(128) - r
                 y: root.m(66) - r
-                color: "#5EEAD4"
+                color: "#FBBF24"
                 scale: root.animate ? 0 : 1
             }
         }
