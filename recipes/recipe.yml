@@ -39,7 +39,7 @@ modules:
         - firefox
         - firefox-langpacks
 
-  # Builds the Meridian Dusk Kvantum theme and colour scheme from ones the packages above ship
+  # Builds the Meridian Lagoon Kvantum theme and colour scheme from ones the packages above ship
   - type: script
     scripts:
       - meridian-dusk-theme.sh

@@ -2,8 +2,8 @@
 widgetStyle=kvantum
 
 [kdeglobals][General]
-ColorScheme=MeridianDusk
-AccentColor=249,115,22
+ColorScheme=MeridianLagoon
+AccentColor=20,184,166
 
 [kdeglobals][Icons]
 Theme=Meridian

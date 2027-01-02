@@ -1,4 +1,4 @@
-// Meridian OS 2.0 "Dusk Glass" default desktop layout.
+// Meridian OS 2.0 "Dusk Glass" (Lagoon palette) default desktop layout.
 // Plasma runs this the first time a user logs in with no Plasma settings of their own,
 // and again whenever the Meridian Global Theme is applied with its desktop layout.
 
@@ -53,7 +53,7 @@ clock.currentConfigGroup = ["Appearance"];
 clock.writeConfig("fontWeight", "400");
 tray.addWidget("org.kde.plasma.showdesktop");
 
-// --- Desktop: Dusk wallpaper, glass clock and Brisbane weather cards on the left ---
+// --- Desktop: Lagoon wallpaper, glass clock and Brisbane weather cards on the left ---
 var allDesktops = desktops();
 for (var i = 0; i < allDesktops.length; i++) {
     var desk = allDesktops[i];

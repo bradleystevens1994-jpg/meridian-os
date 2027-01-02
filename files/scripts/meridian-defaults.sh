@@ -10,8 +10,8 @@ PLASMARC=/etc/xdg/plasmarc
 
 write() { kwriteconfig6 --file "$1" --group "$2" --key "$3" "$4"; }
 
-write "$KDEGLOBALS" General AccentColor "249,115,22"
-write "$KDEGLOBALS" General ColorScheme MeridianDusk
+write "$KDEGLOBALS" General AccentColor "20,184,166"
+write "$KDEGLOBALS" General ColorScheme MeridianLagoon
 # Meridian 2.0 Dusk Glass: frosted windows through Kvantum (theme built by meridian-dusk-theme.sh)
 write "$KDEGLOBALS" KDE widgetStyle kvantum
 write "$KDEGLOBALS" Icons Theme Meridian
